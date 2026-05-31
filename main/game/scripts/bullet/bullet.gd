@@ -5,17 +5,31 @@ extends Area3D
 @export var lifetime := 4.0
 @export var blood_scene: PackedScene
 
+var shooter: Node = null
+
 func _ready():
+	collision_mask |= 1
 	get_tree().create_timer(lifetime).timeout.connect(queue_free)
-	body_entered.connect(_on_body_entered)
+	body_entered.connect(_on_impact)
+	area_entered.connect(_on_impact)
 
 func _physics_process(delta):
 	global_transform.origin += -global_transform.basis.z * speed * delta
 
-func _on_body_entered(body):
-	if body.has_method("take_damage"):
-		body.take_damage(damage)
+func set_shooter(node: Node):
+	shooter = node
+
+func _on_impact(node: Node):
+	if node == shooter or (shooter and shooter.is_ancestor_of(node)):
+		return
+
+	if node.has_method("take_damage"):
+		node.take_damage(damage)
 		spawn_impact_visual(global_transform.origin, global_transform.basis.z)
+	elif node.get_parent() and node.get_parent().has_method("take_damage"):
+		node.get_parent().take_damage(damage)
+		spawn_impact_visual(global_transform.origin, global_transform.basis.z)
+
 	queue_free()
 
 func spawn_impact_visual(hit_position: Vector3, hit_normal: Vector3):

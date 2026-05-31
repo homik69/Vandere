@@ -3,25 +3,30 @@ extends Node3D
 @export var player_scene: PackedScene
 
 func _ready():
+	multiplayer.peer_connected.connect(add_player)
 	multiplayer.peer_disconnected.connect(remove_player)
 	
-	if multiplayer.is_server():
-		add_player(multiplayer.get_unique_id())
+	var peer = ENetMultiplayerPeer.new()
+	if Global.is_hosting:
+		var error = peer.create_server(Global.PORT)
+		if error == OK:
+			multiplayer.multiplayer_peer = peer
+			add_player(1)
 	else:
-		notify_server_ready.rpc_id(1)
-
-@rpc("any_peer", "reliable")
-func notify_server_ready():
-	var sender_id = multiplayer.get_remote_sender_id()
-	add_player(sender_id)
+		var error = peer.create_client(Global.target_ip, Global.PORT)
+		if error == OK:
+			multiplayer.multiplayer_peer = peer
 
 func add_player(id: int):
+	if not multiplayer.is_server():
+		return
+	if has_node(str(id)):
+		return
+		
 	var player = player_scene.instantiate()
 	player.name = str(id)
-	player.set_multiplayer_authority(id)
 	add_child(player)
 
 func remove_player(id: int):
-	var player = get_node_or_null(str(id))
-	if player:
-		player.queue_free()
+	if has_node(str(id)):
+		get_node(str(id)).queue_free()

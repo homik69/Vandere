@@ -66,10 +66,10 @@ properties/1/path = NodePath("Gman:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 2
 properties/2/path = NodePath("Gman/hp:max_health")
-properties/2/spawn = true
-properties/2/replication_mode = 0
+properties/2/spawn = false
+properties/2/replication_mode = 2
 properties/3/path = NodePath("Gman/hp:current_health")
-properties/3/spawn = true
+properties/3/spawn = false
 properties/3/replication_mode = 2
 
 [node name="test" type="Node3D" unique_id=430893227]
@@ -116,9 +116,10 @@ shape = SubResource("CapsuleShape3D_uo5iw")
 script = ExtResource("6_dd6ky")
 max_health = 50
 
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Gman" unique_id=243640133]
+root_path = NodePath("../..")
+replication_config = SubResource("SceneReplicationConfig_ngo55")
+
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=140231861]
 _spawnable_scenes = PackedStringArray("uid://d0ckyfipotjxy")
 spawn_path = NodePath("..")
-
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=243640133]
-replication_config = SubResource("SceneReplicationConfig_ngo55")

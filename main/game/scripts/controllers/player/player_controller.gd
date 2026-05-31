@@ -30,6 +30,7 @@ enum WeaponMode { HITSCAN, PROJECTILE }
 @export var weapon_damage := 25
 @export var bullet_scene: PackedScene
 @export var blood_scene: PackedScene
+@export var health_component: HealthComponent
 
 @export_group("Nodes")
 @export var yaw_pivot: Node3D
@@ -65,6 +66,12 @@ var jump_triggered := false
 var double_jump_triggered := false
 
 @onready var crosshair: CanvasItem = get_node_or_null("Control/Crosshair") as CanvasItem
+
+func _enter_tree():
+	set_multiplayer_authority(name.to_int())
+	
+	if has_node("MultiplayerSynchronizer"):
+		$MultiplayerSynchronizer.set_multiplayer_authority(name.to_int())
 
 func _ready():
 	var peer_id = str(name).to_int()
@@ -186,14 +193,19 @@ func handle_movement(aiming: bool, delta: float):
 		last_target_rotation = atan2(direction.x, direction.z) + PI
 
 func handle_camera_and_rotation(aiming: bool, delta: float):
+	var target_pitch := 0.0
+	
 	if aiming:
 		if yaw_pivot:
 			last_target_rotation = yaw_pivot.rotation.y
+		if pitch_pivot:
+			target_pitch = pitch_pivot.rotation.x
 		if Input.is_action_pressed("shoot") and fire_cooldown_timer <= 0.0:
 			fire_weapon()
 
 	if visual_model and not is_spinning:
 		visual_model.rotation.y = lerp_angle(visual_model.rotation.y, last_target_rotation, rotation_speed * delta)
+		#visual_model.rotation.x = lerp_angle(visual_model.rotation.x, target_pitch, rotation_speed * delta)
 
 	if spring_arm:
 		var actual_target_zoom := aim_zoom if aiming else target_zoom
@@ -232,18 +244,50 @@ func fire_weapon():
 
 	var result := space_state.intersect_ray(query)
 	var target_3d_point := ray_end
+	var hit_node_path := NodePath()
+	var hit_normal := Vector3.UP
 
 	if not result.is_empty():
 		target_3d_point = result["position"]
-		if weapon_mode == WeaponMode.HITSCAN:
-			var hit_object = result["collider"]
-			if hit_object and hit_object.has_method("take_damage"):
-				hit_object.take_damage(weapon_damage)
-			spawn_impact_visual(result["position"], result["normal"])
-	elif weapon_mode == WeaponMode.HITSCAN:
-		pass
+		hit_normal = result["normal"]
+		var hit_object = result["collider"]
+		if hit_object is Node:
+			hit_node_path = hit_object.get_path()
 
-	if weapon_mode == WeaponMode.PROJECTILE and bullet_scene:
+	server_register_shot.rpc_id(1, target_3d_point, hit_node_path, hit_normal)
+
+@rpc("any_peer", "call_local", "reliable")
+func server_register_shot(target_point: Vector3, hit_path: NodePath, hit_normal: Vector3):
+	if not multiplayer.is_server():
+		return
+	
+	var sender_id = multiplayer.get_remote_sender_id()
+	if sender_id == 0:
+		sender_id = multiplayer.get_unique_id()
+		
+	if sender_id != get_multiplayer_authority():
+		return
+
+	if weapon_mode == WeaponMode.HITSCAN and not hit_path.is_empty():
+		var hit_node = get_node_or_null(hit_path)
+		if hit_node and hit_node.has_method("take_damage"):
+			hit_node.take_damage(weapon_damage)
+
+	multicast_shoot_effects.rpc(target_point, hit_path, hit_normal)
+
+func take_damage(amount: int):
+	if not multiplayer.is_server():
+		return
+	if health_component:
+		health_component.damage(amount)
+
+@rpc("any_peer", "call_local", "unreliable")
+func multicast_shoot_effects(target_point: Vector3, hit_path: NodePath, hit_normal: Vector3):
+	if weapon_mode == WeaponMode.HITSCAN:
+		if not hit_path.is_empty():
+			spawn_impact_visual(target_point, hit_normal)
+			
+	elif weapon_mode == WeaponMode.PROJECTILE and bullet_scene:
 		var bullet_instance := bullet_scene.instantiate()
 		var spawn_parent := get_tree().current_scene if get_tree().current_scene else get_tree().root
 		spawn_parent.add_child(bullet_instance)
@@ -251,7 +295,9 @@ func fire_weapon():
 		var bullet_node := bullet_instance as Node3D
 		if bullet_node:
 			bullet_node.global_position = weapon_barrel.global_position
-			bullet_node.look_at(target_3d_point, Vector3.UP)
+			bullet_node.look_at(target_point, Vector3.UP)
+			if bullet_node.has_method("set_shooter"):
+				bullet_node.set_shooter(self)
 
 func spawn_impact_visual(hit_position: Vector3, hit_normal: Vector3):
 	if not blood_scene:
