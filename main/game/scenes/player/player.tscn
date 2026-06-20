@@ -2874,7 +2874,7 @@ properties/9/path = NodePath("YawPivot/PitchPivot:rotation")
 properties/9/spawn = true
 properties/9/replication_mode = 2
 
-[node name="Ayano" type="CharacterBody3D" unique_id=1981217249 node_paths=PackedStringArray("health_component", "yaw_pivot", "pitch_pivot", "visual_model", "spring_arm", "camera", "weapon_barrel", "animation_tree")]
+[node name="Ayano" type="CharacterBody3D" unique_id=1981217249 node_paths=PackedStringArray("health_component", "yaw_pivot", "pitch_pivot", "visual_model", "spring_arm", "camera", "weapon_barrel", "animation_tree", "player_skeleton")]
 script = ExtResource("1_ydg6q")
 min_pitch = -90.0
 max_pitch = 90.0
@@ -2891,6 +2891,8 @@ camera = NodePath("YawPivot/PitchPivot/Spring/Camera3D")
 weapon_barrel = NodePath("Visuals/ayano/Ayano/Ayano_arm/Node3D")
 animation_tree = NodePath("AnimationTree")
 anim_blend_speed = 3.0
+player_skeleton = NodePath("Visuals/ayano/Ayano/Ayano_arm/Skeleton3D")
+right_arm_bone_name = "arm right shoulder 2 "
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=592781808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.903, 0)
@@ -2940,65 +2942,65 @@ bones/215/rotation = Quaternion(0.13885109, -0.04046902, 0.010766006, 0.98942757
 bones/216/rotation = Quaternion(0.47212985, 0.06474899, -0.023796994, 0.8788257)
 
 [node name="HBack3" parent="Visuals/ayano/Ayano/Ayano_arm/Skeleton3D" index="2" unique_id=1764031419]
-transform = Transform3D(-1.1862023, -6.740506e-05, -7.106324e-05, 7.122401e-05, -1.1843944, -0.065461084, -6.7235174e-05, -0.065461084, 1.1843944, -5.6798828e-05, 0.6310334, 0.13536921)
+transform = Transform3D(-1.1862023, -6.7364e-05, -7.1042174e-05, 7.113297e-05, -1.1844417, -0.06459982, -6.726816e-05, -0.06459982, 1.1844417, -5.67719e-05, 0.6310307, 0.13594487)
 damping = 4.0
 use_gravity = false
 
 [node name="HBack4" parent="Visuals/ayano/Ayano/Ayano_arm/Skeleton3D" index="3" unique_id=1164311112]
-transform = Transform3D(-1.1862023, -2.8325022e-08, 6.171736e-08, 2.2081016e-08, -1.1803843, -0.11733915, 6.421659e-08, -0.11733916, 1.1803842, -5.8616897e-06, 0.52630115, 0.18459927)
+transform = Transform3D(-1.1862023, -1.0243063e-08, 1.0359566e-07, -1.4840407e-11, -1.1804291, -0.116885364, 1.0410084e-07, -0.11688535, 1.1804292, -5.854123e-06, 0.52632236, 0.18473719)
 
 [node name="HBack2" parent="Visuals/ayano/Ayano/Ayano_arm/Skeleton3D" index="4" unique_id=998469397]
-transform = Transform3D(-1.1862023, -1.1513999e-08, 8.762619e-08, 2.8528662e-08, -1.1630185, 0.23337513, 8.364829e-08, 0.2333751, 1.1630186, 1.8600659e-08, 0.74104613, 0.36887044)
+transform = Transform3D(-1.1862023, 2.0582924e-08, 1.02122605e-07, -1.1551784e-11, -1.1628445, 0.2342385, 1.0417622e-07, 0.23423846, 1.1628448, 3.242205e-08, 0.7411105, 0.36912078)
 damping = 4.0
 use_gravity = false
 
 [node name="HBack1" parent="Visuals/ayano/Ayano/Ayano_arm/Skeleton3D" index="5" unique_id=822778424]
-transform = Transform3D(-1.1862023, 6.559998e-08, 5.8266355e-08, 1.1561745e-08, -0.6639968, 0.9829465, 8.6975e-08, 0.9829469, 0.66399664, 8.20161e-08, 1.2061207, 0.9351544)
+transform = Transform3D(-1.1862023, 8.628311e-08, 5.8227048e-08, 2.76691e-12, -0.66351205, 0.9832737, 1.040921e-07, 0.98327404, 0.6635118, 8.201498e-08, 1.2061248, 0.935157)
 stiffness = 0.1
 damping = 4.0
 use_gravity = false
 forward_axis = 1
 
 [node name="RBoob" parent="Visuals/ayano/Ayano/Ayano_arm/Skeleton3D" index="6" unique_id=1896097270]
-transform = Transform3D(0.47980914, 0.41568363, 1.0020306, -1.0021552, -0.24969094, 0.58345073, 0.41538373, -1.08256, 0.25018978, 0.41029084, 1.1523921, -0.95082533)
+transform = Transform3D(0.47978768, 0.4156781, 1.0020432, -1.0021422, -0.24976051, 0.5834433, 0.41543978, -1.0825461, 0.250157, 0.4102902, 1.1523917, -0.95082545)
 stiffness = 0.6
 
 [node name="LBoob" parent="Visuals/ayano/Ayano/Ayano_arm/Skeleton3D" index="7" unique_id=645925894]
-transform = Transform3D(0.47959846, -0.41568008, -1.0021334, 1.0022578, -0.24974559, 0.5832513, -0.4153796, -1.0825491, 0.25024503, -0.41027716, 1.1523485, -0.9508157)
+transform = Transform3D(0.47957146, -0.41567317, -1.0021491, 1.0022417, -0.24983256, 0.5832418, -0.41544974, -1.0825317, 0.25020403, -0.4102767, 1.1523488, -0.9508159)
 stiffness = 0.6
 
 [node name="SKB1" parent="Visuals/ayano/Ayano/Ayano_arm/Skeleton3D" index="8" unique_id=1490642704]
-transform = Transform3D(-1.1862023, 2.181561e-08, 1.0139807e-07, 3.9106526e-12, -1.1596566, 0.24954566, 1.0371793e-07, 0.24954471, 1.159661, 7.49409e-09, 0.06163335, 0.0857269)
+transform = Transform3D(-1.1862023, 2.181561e-08, 1.0139807e-07, 3.910652e-12, -1.1596566, 0.24954566, 1.0371793e-07, 0.24954471, 1.159661, 7.49409e-09, 0.061633587, 0.0857269)
 
 [node name="SKB2" parent="Visuals/ayano/Ayano/Ayano_arm/Skeleton3D" index="9" unique_id=1974935631]
-transform = Transform3D(-1.1862023, -3.0878626e-09, 1.0367106e-07, 1.2314986e-12, -1.185677, -0.03530175, 1.03716694e-07, -0.03530164, 1.1856807, 9.428988e-09, -0.04120952, 0.107856676)
+transform = Transform3D(-1.1862023, -3.0879992e-09, 1.0367106e-07, 1.2153172e-12, -1.185677, -0.0353035, 1.03716694e-07, -0.03530339, 1.1856807, 9.429102e-09, -0.0412094, 0.10785763)
 
 [node name="SKF1" parent="Visuals/ayano/Ayano/Ayano_arm/Skeleton3D" index="10" unique_id=433327356]
-transform = Transform3D(-1.1862023, -6.7800756e-09, 1.0347122e-07, 5.3286103e-13, -1.1836642, -0.07755516, 1.03692955e-07, -0.07755503, 1.1836661, -9.6319885e-09, 0.06163335, -0.11017365)
+transform = Transform3D(-1.1862023, -6.7799806e-09, 1.0347125e-07, 5.3244236e-13, -1.1836644, -0.07755409, 1.03692955e-07, -0.07755395, 1.1836665, -9.631989e-09, 0.06163335, -0.11017366)
 
 [node name="SKL1" parent="Visuals/ayano/Ayano/Ayano_arm/Skeleton3D" index="11" unique_id=1264303952]
-transform = Transform3D(-1.1621962, -0.10687598, -0.2120185, 0.10514068, -1.1813775, 0.019180724, -0.21288423, -6.12292e-09, 1.1669428, -0.17866361, -0.02766794, -0.0094696265)
+transform = Transform3D(-1.162196, -0.106876366, -0.21201849, 0.10514108, -1.1813775, 0.019180797, -0.21288425, -3.913412e-09, 1.1669431, -0.17866361, -0.02766782, -0.0094696265)
 
 [node name="SKR1" parent="Visuals/ayano/Ayano/Ayano_arm/Skeleton3D" index="12" unique_id=176438490]
-transform = Transform3D(-1.162199, 0.106873006, 0.21201116, -0.10513799, -1.1813781, 0.01917949, 0.21287705, -3.364735e-08, 1.1669443, 0.178664, -0.02766782, -0.009469781)
+transform = Transform3D(-1.162199, 0.10687405, 0.21201119, -0.10513901, -1.1813781, 0.019179681, 0.21287711, -3.033323e-08, 1.1669445, 0.17866592, -0.027667701, -0.009469781)
 
 [node name="HRight1" parent="Visuals/ayano/Ayano/Ayano_arm/Skeleton3D" index="13" unique_id=1647796544]
-transform = Transform3D(-1.1407164, -0.15005387, -0.28866112, 0.13992813, -1.1764615, 0.058595806, -0.2937032, 0.022297543, 1.1490501, 0.09589529, 0.6387811, -0.031881407)
+transform = Transform3D(-1.1407164, -0.15005414, -0.28866112, 0.13992839, -1.1764615, 0.058595903, -0.2937032, 0.02229757, 1.1490501, 0.09589529, 0.6387813, -0.031881407)
 
 [node name="HRight2" parent="Visuals/ayano/Ayano/Ayano_arm/Skeleton3D" index="14" unique_id=307027202]
-transform = Transform3D(-1.1348406, -0.09001026, -0.33333203, 0.10499696, -1.1809157, -0.03858084, -0.32891905, -0.06641529, 1.1377504, 0.08792547, 0.5762956, -0.0306972)
+transform = Transform3D(-1.1348405, -0.09001013, -0.33333203, 0.10499689, -1.1809157, -0.038581084, -0.3289191, -0.06641551, 1.1377503, 0.087926425, 0.5762956, -0.030697193)
 
 [node name="HRight3" parent="Visuals/ayano/Ayano/Ayano_arm/Skeleton3D" index="15" unique_id=666968162]
-transform = Transform3D(-1.1234589, -0.0032539333, -0.38066313, 0.071114935, -1.1670707, -0.19990677, -0.37397555, -0.21215427, 1.1055349, 0.08255256, 0.5057926, -0.034662224)
+transform = Transform3D(-1.1234586, -0.0032538427, -0.38066313, 0.071114905, -1.1670707, -0.19990695, -0.37397552, -0.21215446, 1.1055349, 0.08255259, 0.5057926, -0.034662563)
 
 [node name="HLeft1" parent="Visuals/ayano/Ayano/Ayano_arm/Skeleton3D" index="16" unique_id=2025935934]
-transform = Transform3D(-1.1407142, 0.15005744, 0.2886689, -0.1399312, -1.1764613, 0.058597524, 0.29371116, 0.022297412, 1.1490486, -0.09586084, 0.6387811, -0.03188142)
+transform = Transform3D(-1.1407142, 0.15005744, 0.28866887, -0.1399312, -1.1764613, 0.058597527, 0.29371113, 0.022297421, 1.1490484, -0.09586084, 0.6387813, -0.03188142)
 
 [node name="HLeft2" parent="Visuals/ayano/Ayano/Ayano_arm/Skeleton3D" index="17" unique_id=1367438764]
-transform = Transform3D(-1.1668018, 0.030125601, 0.21152294, -0.04221538, -1.1837065, -0.06428188, 0.20944545, -0.070758365, 1.1654186, -0.08789084, 0.5762954, -0.030697469)
+transform = Transform3D(-1.1668018, 0.030126126, 0.21152298, -0.042215854, -1.1837069, -0.06428157, 0.20944542, -0.07075815, 1.1654191, -0.08788989, 0.5762956, -0.03069723)
 
 [node name="HLeft3" parent="Visuals/ayano/Ayano/Ayano_arm/Skeleton3D" index="18" unique_id=1560518597]
-transform = Transform3D(-1.158358, -0.05654536, 0.24916907, 0.009511461, -1.1655298, -0.22028258, 0.2553276, -0.2131139, 1.1386238, -0.086091235, 0.5056224, -0.034921706)
+transform = Transform3D(-1.1583579, -0.056545205, 0.24916925, 0.00951117, -1.1655302, -0.22028317, 0.25532767, -0.21311449, 1.1386244, -0.0860912, 0.50562286, -0.034922168)
 
 [node name="HFront" parent="Visuals/ayano/Ayano/Ayano_arm/Skeleton3D" index="19" unique_id=1283359222]
 transform = Transform3D(-1.1862023, 1.1853716e-08, 1.0351582e-07, -4.3347604e-12, -1.1785061, 0.13490245, 1.0419231e-07, 0.13490243, 1.1785063, -1.092047e-08, 0.710438, -0.124483526)
@@ -3031,7 +3033,6 @@ shape = SubResource("SphereShape3D_ydg6q")
 spring_length = 1.65
 
 [node name="Camera3D" type="Camera3D" parent="YawPivot/PitchPivot/Spring" unique_id=199620262]
-current = true
 near = 0.01
 far = 199.79
 
@@ -3092,10 +3093,24 @@ offset_right = 194.0
 offset_bottom = 194.0
 mouse_filter = 2
 
+[node name="VirtualJoystick" type="VirtualJoystick" parent="Control" unique_id=1593148716]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 480.0
+offset_right = 181.0
+offset_bottom = 605.0
+joystick_mode = 2
+action_left = &"move_left"
+action_right = &"move_right"
+action_up = &"move_forward"
+action_down = &"move_back"
+visibility_mode = 1
+
 [node name="HealthComponent" type="Node" parent="." unique_id=1582065770]
 script = ExtResource("8_6p76l")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=2145799871]
+replication_interval = 0.03
 replication_config = SubResource("SceneReplicationConfig_6p76l")
 
 [editable path="Visuals/ayano"]

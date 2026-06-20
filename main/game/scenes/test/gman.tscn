@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bqfxjmu3xxq7l"]
+
+[ext_resource type="Script" uid="uid://c5vodqtbovxji" path="res://main/game/scripts/components/combat/enemy.gd" id="1_np1i2"]
+[ext_resource type="PackedScene" uid="uid://fohmeogugrb" path="res://main/resources/models/gman/gman.glb" id="2_8fylx"]
+[ext_resource type="Script" uid="uid://c6dnyc6lxxwre" path="res://main/game/scripts/components/combat/health_component.gd" id="3_yme51"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sshlj"]
+friction = 0.0
+bounce = 2000.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uo5iw"]
+radius = 0.18457031
+height = 1.4245605
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ngo55"]
+properties/0/path = NodePath("Gman:position")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Gman:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Gman/hp:max_health")
+properties/2/spawn = false
+properties/2/replication_mode = 2
+properties/3/path = NodePath("Gman/hp:current_health")
+properties/3/spawn = false
+properties/3/replication_mode = 2
+
+[node name="Gman" type="RigidBody3D" unique_id=1117654305 node_paths=PackedStringArray("health_component")]
+transform = Transform3D(1, 0, 0, 0, 0.90608007, -0.42310628, 0, 0.42310628, 0.90608007, 0, 0, 0)
+collision_layer = 2
+collision_mask = 13
+mass = 20000.0
+physics_material_override = SubResource("PhysicsMaterial_sshlj")
+script = ExtResource("1_np1i2")
+health_component = NodePath("hp")
+
+[node name="gman" parent="." unique_id=1490782656 instance=ExtResource("2_8fylx")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2087670207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0011825562, 0.71479607, 0.009157181)
+shape = SubResource("CapsuleShape3D_uo5iw")
+
+[node name="hp" type="Node" parent="." unique_id=1412802012]
+script = ExtResource("3_yme51")
+max_health = 50
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=2052257274]
+root_path = NodePath("../..")
+replication_config = SubResource("SceneReplicationConfig_ngo55")
