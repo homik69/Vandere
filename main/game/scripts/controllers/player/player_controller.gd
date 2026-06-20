@@ -64,7 +64,7 @@ var last_target_rotation: float = 0.0
 @export var heart_rate: float = 60.0
 @export var max_heart_rate: float = 180.0
 @export var frenzy_threshold: float = 150.0
-@export var heart_rate_decay := 15.0 # How fast heart rate drops per second
+@export var heart_rate_decay := 15.0
 
 var target_zoom: float = 3.5
 var fire_cooldown_timer: float = 0.0
@@ -235,13 +235,12 @@ func _process(delta):
 		else:
 			crosshair.modulate = Color.WHITE
 
-	# Update separate Heart Rate UI Label
 	if heart_rate_ui:
 		heart_rate_ui.text = "HEART RATE: %d BPM" % int(heart_rate)
 
 		if heart_rate >= frenzy_threshold:
 			heart_rate_ui.modulate = Color(1.0, 0.2, 0.5)
-			var text_pulse = 1.0 + (sin(heart_phase) * 0.03)
+			var text_pulse = 1.0 + (sin(heart_phase) * 0.08)
 			heart_rate_ui.scale = Vector2(text_pulse, text_pulse)
 		else:
 			heart_rate_ui.modulate = Color.WHITE

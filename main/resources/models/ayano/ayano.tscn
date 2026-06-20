@@ -2395,7 +2395,7 @@ forward_axis = 1
 metadata/_custom_type_script = "uid://boxkxxedk87f8"
 
 [node name="SKB1" type="Node3D" parent="Ayano/Ayano_arm/Skeleton3D" unique_id=1490642704]
-transform = Transform3D(-1.1862023, 2.1815657e-08, 1.0139808e-07, 3.848668e-12, -1.1596566, 0.24954547, 1.0371795e-07, 0.24954452, 1.159661, 7.494176e-09, 0.051047206, 0.08572667)
+transform = Transform3D(-1.1862023, 2.1815666e-08, 1.0139808e-07, 3.848935e-12, -1.1596566, 0.24954557, 1.0371795e-07, 0.24954462, 1.159661, 7.494176e-09, 0.051047206, 0.08572667)
 top_level = true
 script = ExtResource("3_dxnkr")
 bone_name = "skirt back 1"
@@ -2407,7 +2407,7 @@ forward_axis = 1
 metadata/_custom_type_script = "uid://boxkxxedk87f8"
 
 [node name="SKB2" type="Node3D" parent="Ayano/Ayano_arm/Skeleton3D" unique_id=1974935631]
-transform = Transform3D(-1.1862023, -3.087764e-09, 1.03671084e-07, 1.1857881e-12, -1.185677, -0.035301138, 1.03716715e-07, -0.03530103, 1.1856807, 9.42908e-09, -0.05179572, 0.10785738)
+transform = Transform3D(-1.1862023, -3.0877585e-09, 1.03671084e-07, 1.1865074e-12, -1.185677, -0.035301067, 1.03716715e-07, -0.03530096, 1.1856807, 9.42908e-09, -0.05179572, 0.10785738)
 top_level = true
 script = ExtResource("3_dxnkr")
 bone_name = "skirt back 2"
@@ -2419,7 +2419,7 @@ forward_axis = 1
 metadata/_custom_type_script = "uid://boxkxxedk87f8"
 
 [node name="SKF1" type="Node3D" parent="Ayano/Ayano_arm/Skeleton3D" unique_id=433327356]
-transform = Transform3D(-1.1862023, -6.7799415e-09, 1.0347125e-07, 4.9281824e-13, -1.1836644, -0.07755409, 1.03692955e-07, -0.07755396, 1.1836665, -9.631903e-09, 0.051047087, -0.11017343)
+transform = Transform3D(-1.1862023, -6.779942e-09, 1.0347125e-07, 4.9334213e-13, -1.1836644, -0.07755409, 1.03692955e-07, -0.07755396, 1.1836665, -9.631903e-09, 0.051047087, -0.11017343)
 top_level = true
 script = ExtResource("3_dxnkr")
 bone_name = "skirt front 1"
@@ -2488,7 +2488,7 @@ forward_axis = 1
 metadata/_custom_type_script = "uid://boxkxxedk87f8"
 
 [node name="HLeft1" type="Node3D" parent="Ayano/Ayano_arm/Skeleton3D" unique_id=2025935934]
-transform = Transform3D(-1.140714, 0.15005791, 0.28866878, -0.13993168, -1.176461, 0.05859759, 0.29371107, 0.022297364, 1.1490483, -0.09586011, 0.6281948, -0.031881534)
+transform = Transform3D(-1.140714, 0.15005778, 0.2886688, -0.13993156, -1.176461, 0.058597542, 0.29371107, 0.022297343, 1.1490483, -0.09586011, 0.6281948, -0.031881534)
 top_level = true
 script = ExtResource("3_dxnkr")
 bone_name = "head hair left 1"
@@ -2499,7 +2499,7 @@ forward_axis = 1
 metadata/_custom_type_script = "uid://boxkxxedk87f8"
 
 [node name="HLeft2" type="Node3D" parent="Ayano/Ayano_arm/Skeleton3D" unique_id=1367438764]
-transform = Transform3D(-1.1668016, 0.030125981, 0.21152298, -0.04221575, -1.1837066, -0.06428178, 0.20944545, -0.07075833, 1.1654189, -0.08789058, 0.5657091, -0.030697342)
+transform = Transform3D(-1.1668016, 0.030125761, 0.21152289, -0.04221547, -1.1837063, -0.064281434, 0.20944543, -0.07075793, 1.1654186, -0.08789058, 0.5657091, -0.030697342)
 top_level = true
 script = ExtResource("3_dxnkr")
 bone_name = "head hair left 2"
@@ -2510,7 +2510,7 @@ forward_axis = 1
 metadata/_custom_type_script = "uid://boxkxxedk87f8"
 
 [node name="HLeft3" type="Node3D" parent="Ayano/Ayano_arm/Skeleton3D" unique_id=1560518597]
-transform = Transform3D(-1.1583579, -0.056545332, 0.24916926, 0.009511355, -1.16553, -0.22028285, 0.25532773, -0.21311414, 1.1386242, -0.08609142, 0.49503636, -0.034922056)
+transform = Transform3D(-1.1583579, -0.056545466, 0.2491691, 0.009511495, -1.1655297, -0.22028296, 0.25532764, -0.2131142, 1.138624, -0.08609142, 0.49503636, -0.034922056)
 top_level = true
 script = ExtResource("3_dxnkr")
 bone_name = "head hair left 3"
