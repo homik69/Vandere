@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://b3h3ke227buom"]
+
+[ext_resource type="PackedScene" uid="uid://dfbywh8biemmt" path="res://glTF/CommonTree_5.gltf" id="1_fsbi3"]
+[ext_resource type="Shader" uid="uid://duklwcdhg2e2e" path="res://main/game/shaders/sway.gdshader" id="2_fsbi3"]
+[ext_resource type="Texture2D" uid="uid://bfm8tfmlorilq" path="res://glTF/Leaves_NormalTree_C.png" id="3_0ab3e"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ab3e"]
+render_priority = 0
+shader = ExtResource("2_fsbi3")
+shader_parameter/albedo = Color(0.7137255, 0.7137255, 0.7137255, 1)
+shader_parameter/texture_albedo = ExtResource("3_0ab3e")
+shader_parameter/roughness = 0.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/normal_scale = 1.0
+shader_parameter/enable_wind = true
+shader_parameter/wind_type = 3
+shader_parameter/wind_strength = 0.1050000049875
+shader_parameter/wind_speed = 1.5550000738625
+shader_parameter/wind_frequency = 2.0
+shader_parameter/wind_direction = Vector2(1, 0)
+shader_parameter/enable_fade = true
+shader_parameter/fade_start_distance = 50.0
+shader_parameter/fade_length = 20.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fsbi3"]
+height = 4.0
+
+[node name="CommonTree_52" unique_id=236242565 instance=ExtResource("1_fsbi3")]
+
+[node name="CommonTree_5" parent="." index="0" unique_id=1898341422]
+cast_shadow = 0
+lod_bias = 0.015
+visibility_range_begin_margin = 300.0
+visibility_range_end = 300.0
+visibility_range_end_margin = 50.0
+visibility_range_fade_mode = 2
+surface_material_override/1 = SubResource("ShaderMaterial_0ab3e")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=595018574]
+collision_layer = 9
+collision_mask = 9
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=239028127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4573748, 0.2)
+shape = SubResource("CapsuleShape3D_fsbi3")

@@ -80,6 +80,8 @@ var double_jump_triggered := false
 var keyboard_camera_active := false
 var heart_phase: float = 0.0
 var heart_rate_ui: Label
+var stats_ui: Label
+var health_ui: Label
 
 @onready var crosshair: CanvasItem = get_node_or_null("Control/Crosshair") as CanvasItem
 
@@ -95,6 +97,9 @@ func _ready():
 	if animation_tree:
 		animation_tree.active = true
 
+	if health_component:
+		health_component.died.connect(_on_died)
+
 	if not is_multiplayer_authority():
 		if camera:
 			camera.queue_free()
@@ -103,11 +108,21 @@ func _ready():
 			spring_arm.queue_free()
 
 		var control_node = get_node_or_null("Control")
-
 		if control_node:
 			control_node.queue_free()
 
 		return
+
+	var terrain = get_tree().root.find_child("Terrain3D", true, false)
+	if terrain and "storage" in terrain and terrain.storage:
+		var storage = terrain.storage
+		if storage.has_method("get_height"):
+			var height = storage.get_height(global_position)
+			if height > -9999:
+				global_position.y = height + 2.5
+	else:
+		if global_position.y < 5.0:
+			global_position.y = 50.0
 
 	if camera:
 		camera.make_current()
@@ -124,23 +139,42 @@ func _ready():
 		target_zoom = spring_arm.spring_length
 
 	var control = get_node_or_null("Control")
-
 	if control:
 		heart_rate_ui = control.get_node_or_null("HeartRate") as Label
-
 		if not heart_rate_ui:
 			heart_rate_ui = Label.new()
 			heart_rate_ui.name = "HeartRate"
 			control.add_child(heart_rate_ui)
-
+			
 			heart_rate_ui.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_KEEP_SIZE, 30)
 			heart_rate_ui.position += Vector2(20, -50)
 			heart_rate_ui.add_theme_font_size_override("font_size", 24)
 			heart_rate_ui.pivot_offset = Vector2(0, 12)
 
+		stats_ui = control.get_node_or_null("Stats") as Label
+		if not stats_ui:
+			stats_ui = Label.new()
+			stats_ui.name = "Stats"
+			control.add_child(stats_ui)
+			stats_ui.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT, Control.PRESET_MODE_KEEP_SIZE, 30)
+			stats_ui.position += Vector2(20, 20)
+			stats_ui.add_theme_font_size_override("font_size", 18)
+
+		health_ui = control.get_node_or_null("Health") as Label
+		if not health_ui:
+			health_ui = Label.new()
+			health_ui.name = "Health"
+			control.add_child(health_ui)
+			health_ui.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_KEEP_SIZE, 30)
+			health_ui.position += Vector2(-180, -50)
+			health_ui.add_theme_font_size_override("font_size", 24)
+
 
 func _unhandled_input(event):
 	if not is_multiplayer_authority():
+		return
+
+	if health_component and health_component.current_health <= 0:
 		return
 
 	if event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
@@ -166,6 +200,11 @@ func _unhandled_input(event):
 
 func _physics_process(delta):
 	if not is_multiplayer_authority():
+		return
+
+	if health_component and health_component.current_health <= 0:
+		velocity = Vector3.ZERO
+		move_and_slide()
 		return
 
 	handle_gravity(delta)
@@ -222,14 +261,13 @@ func _process(delta):
 
 	var beats_per_second = heart_rate / 60.0
 	heart_phase += beats_per_second * PI * 2 * delta
-
 	if heart_phase > PI * 2:
 		heart_phase -= PI * 2
 
 	if crosshair and crosshair.visible:
 		var scale_pulse = 1.0 + (sin(heart_phase) * 0.1)
 		crosshair.scale = Vector2.ONE * scale_pulse
-
+		
 		if heart_rate >= frenzy_threshold:
 			crosshair.modulate = Color(1.0, 0.4, 0.7)
 		else:
@@ -237,7 +275,6 @@ func _process(delta):
 
 	if heart_rate_ui:
 		heart_rate_ui.text = "HEART RATE: %d BPM" % int(heart_rate)
-
 		if heart_rate >= frenzy_threshold:
 			heart_rate_ui.modulate = Color(1.0, 0.2, 0.5)
 			var text_pulse = 1.0 + (sin(heart_phase) * 0.08)
@@ -245,6 +282,14 @@ func _process(delta):
 		else:
 			heart_rate_ui.modulate = Color.WHITE
 			heart_rate_ui.scale = Vector2.ONE
+
+	if stats_ui:
+		var fps = Engine.get_frames_per_second()
+		var node_count = Performance.get_monitor(Performance.OBJECT_NODE_COUNT)
+		stats_ui.text = "FPS: %d | Nodes: %d" % [fps, node_count]
+
+	if health_ui and health_component:
+		health_ui.text = "HP: %d / %d" % [health_component.current_health, health_component.max_health]
 
 
 func handle_gravity(delta: float):
@@ -330,7 +375,7 @@ func handle_camera_and_rotation(aiming: bool, delta: float):
 	if aiming:
 		var target_3d = get_aim_target_3d()
 		update_hand_aiming(target_3d)
-
+		
 		if yaw_pivot:
 			last_target_rotation = yaw_pivot.rotation.y
 
@@ -338,7 +383,6 @@ func handle_camera_and_rotation(aiming: bool, delta: float):
 			target_pitch = pitch_pivot.rotation.x
 
 		var active_cooldown = shoot_cooldown
-
 		if heart_rate >= frenzy_threshold:
 			active_cooldown = shoot_cooldown * 0.6
 
@@ -386,10 +430,8 @@ func get_aim_target_3d() -> Vector3:
 	query.exclude = [get_rid()]
 
 	var result := space_state.intersect_ray(query)
-
 	if not result.is_empty():
 		return result["position"]
-
 	return ray_end
 
 
@@ -422,9 +464,8 @@ func fire_weapon():
 
 	server_register_shot.rpc(target_3d_point, hit_node_path, hit_normal)
 
+
 @rpc("any_peer", "call_local", "reliable")
-
-
 func server_register_shot(target_point: Vector3, hit_path: NodePath, hit_normal: Vector3):
 	if not multiplayer.is_server():
 		return
@@ -456,9 +497,8 @@ func take_damage(amount: int):
 	if health_component:
 		health_component.damage(amount)
 
+
 @rpc("any_peer", "call_local", "unreliable")
-
-
 func multicast_shoot_effects(target_point: Vector3, hit_path: NodePath, hit_normal: Vector3):
 	if weapon_mode == WeaponMode.HITSCAN:
 		if not hit_path.is_empty():
@@ -531,3 +571,43 @@ func update_hand_aiming(target_point: Vector3):
 	var target_rotation = target_transform.basis.get_rotation_quaternion()
 
 	player_skeleton.set_bone_pose_rotation(bone_idx, current_pose.basis.get_rotation_quaternion().slerp(target_rotation, 0.2))
+
+
+func _on_died():
+	multicast_death_client.rpc()
+	if is_multiplayer_authority():
+		server_respawn.rpc_id(1)
+
+
+@rpc("call_local", "reliable")
+func multicast_death_client():
+	visible = false
+
+
+@rpc("any_peer", "call_local", "reliable")
+func server_respawn():
+	if not multiplayer.is_server():
+		return
+	
+	var spawn_pos = Vector3(0, 50, 0)
+	var terrain = get_tree().root.find_child("Terrain3D", true, false)
+	if terrain and "storage" in terrain and terrain.storage:
+		var storage = terrain.storage
+		if storage.has_method("get_height"):
+			var height = storage.get_height(spawn_pos)
+			if height > -9999:
+				spawn_pos.y = height + 2.5
+	
+	global_position = spawn_pos
+	velocity = Vector3.ZERO
+	
+	if health_component:
+		health_component.current_health = health_component.max_health
+		health_component.health_changed.emit(health_component.current_health, health_component.max_health)
+	
+	multicast_respawn_client.rpc()
+
+
+@rpc("call_local", "reliable")
+func multicast_respawn_client():
+	visible = true

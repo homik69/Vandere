@@ -24,6 +24,7 @@ Global="*uid://bcffk1rk8y04l"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/vsync/vsync_mode=0
 
 [dotnet]
 
@@ -31,7 +32,7 @@ project/assembly_name="Vandere"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/SimpleFormatOnSave/plugin.cfg", "res://addons/YouCanDoIt/plugin.cfg", "res://addons/jigglebones/plugin.cfg", "res://addons/rider-plugin/plugin.cfg")
+enabled=PackedStringArray("res://addons/SimpleFormatOnSave/plugin.cfg", "res://addons/YouCanDoIt/plugin.cfg", "res://addons/jigglebones/plugin.cfg", "res://addons/rider-plugin/plugin.cfg", "res://addons/terrain_3d/plugin.cfg")
 
 [input]
 
@@ -129,3 +130,10 @@ common/physics_ticks_per_second=120
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+lights_and_shadows/directional_shadow/size=2048
+anti_aliasing/quality/msaa_3d=1
+scaling_3d/mode=2
+anti_aliasing/quality/use_taa=true
+occlusion_culling/use_occlusion_culling=true
+lights_and_shadows/positional_shadow/size=2048
+global_illumination/sdfgi/volumetric_light_quality=1

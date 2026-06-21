@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dbwphp0hyrhkf"]
+
+[ext_resource type="PackedScene" uid="uid://tcfs6mvdurr4" path="res://glTF/CommonTree_3.gltf" id="1_s634g"]
+[ext_resource type="Shader" uid="uid://duklwcdhg2e2e" path="res://main/game/shaders/sway.gdshader" id="2_3hlit"]
+[ext_resource type="Texture2D" uid="uid://bfm8tfmlorilq" path="res://glTF/Leaves_NormalTree_C.png" id="2_s634g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ab3e"]
+render_priority = 0
+shader = ExtResource("2_3hlit")
+shader_parameter/albedo = Color(0.7137255, 0.7137255, 0.7137255, 1)
+shader_parameter/texture_albedo = ExtResource("2_s634g")
+shader_parameter/roughness = 0.0
+shader_parameter/texture_metallic = ExtResource("2_s634g")
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/normal_scale = 1.0
+shader_parameter/enable_wind = true
+shader_parameter/wind_type = 3
+shader_parameter/wind_strength = 0.1050000049875
+shader_parameter/wind_speed = 1.5550000738625
+shader_parameter/wind_frequency = 2.0
+shader_parameter/wind_direction = Vector2(1, 0)
+shader_parameter/enable_fade = true
+shader_parameter/fade_start_distance = 50.0
+shader_parameter/fade_length = 20.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sshlj"]
+height = 4.0
+
+[node name="CommonTree_32" unique_id=1461836740 instance=ExtResource("1_s634g")]
+
+[node name="CommonTree_3" parent="." index="0" unique_id=1575291731]
+surface_material_override/1 = SubResource("ShaderMaterial_0ab3e")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=612088545]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=705458174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4573748, 0.2)
+shape = SubResource("CapsuleShape3D_sshlj")
