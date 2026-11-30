@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UniformPalette" format=3]
+
+[ext_resource type="Script" path="res://main/game/scripts/components/outfit/uniform_palette.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Navy sailor"
+blazer = Color(0.13, 0.16, 0.32, 1)
+accent = Color(0.92, 0.92, 0.95, 1)
+skirt = Color(0.3, 0.34, 0.5, 1)
+ribbon = Color(0.75, 0.12, 0.16, 1)
+shirt = Color(1, 1, 1, 1)
+weight = 1.5

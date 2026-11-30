@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EmoteDefinition" format=3]
+
+[ext_resource type="Script" path="res://main/game/scripts/components/emote/emote_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"salute"
+animation = &"Emotes/salute"
+full_body = false
+duration = 0.0
+key = 56

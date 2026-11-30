@@ -27,11 +27,11 @@ func _ready():
 	_center_background_panel()
 
 func _process(_delta):
-	if player and not player.is_multiplayer_authority():
-		return
-	if not is_open:
+	if not is_open or (player and not player.is_multiplayer_authority()):
 		return
 	_update_selection()
+	if menu_material:
+		menu_material.set_shader_parameter("float_angle", current_shader_angle)
 
 func _unhandled_input(event):
 	if player and not player.is_multiplayer_authority():
@@ -64,14 +64,16 @@ func _build_menu():
 	if not player or not player.emote_manager:
 		return
 		
-	options = player.emote_manager.emote_registry.keys()
-	options.erase("none")
+	options = player.emote_manager.get_emote_names()
 	
 	var count = options.size()
+	if menu_material:
+		menu_material.set_shader_parameter("segment_count", count)
 	for i in range(count):
 		var angle = i * (2 * PI / count) - (PI / 2)
 		var label = Label.new()
-		label.text = options[i].capitalize()
+		label.text = player.emote_manager.get_definition(options[i]).get_display_name()
+		label.add_theme_font_size_override("font_size", 14 if count > 8 else 16)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		
@@ -119,7 +121,7 @@ func _close():
 	menu_tween.chain().tween_callback(func():
 		visible = false
 		if current_selection != -1 and current_selection < options.size():
-			player.emote_manager.select_from_radial_menu(options[current_selection])
+			player.emote_manager.trigger_emote(options[current_selection])
 	)
 
 func _update_selection():
@@ -188,15 +190,6 @@ func _animate_shader_angle(active: bool, target_angle: float):
 		if menu_material:
 			menu_material.set_shader_parameter("float_angle", current_shader_angle)
 	)
-
-func _process_shader_tween():
-	if menu_material and shader_tween and shader_tween.is_valid():
-		menu_material.set_shader_parameter("float_angle", current_shader_angle)
-
-func _notification(what):
-	if what == NOTIFICATION_INTERNAL_PROCESS or what == NOTIFICATION_PROCESS:
-		if is_open and menu_material:
-			menu_material.set_shader_parameter("float_angle", current_shader_angle)
 
 func _clear_highlights():
 	if selection_tween and selection_tween.is_valid():

@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://main/game/shaders/foliage_card.gdshader" id="1_sh"]
+[ext_resource type="Texture2D" path="res://main/resources/models/environment/textures/sakura_card.png" id="2_tex"]
+
+[resource]
+resource_name = "Sakura"
+render_priority = 0
+shader = ExtResource("1_sh")
+shader_parameter/albedo_texture = ExtResource("2_tex")
+shader_parameter/wind_strength = 0.08
+shader_parameter/sway_height = 6.0
+shader_parameter/backlight = Color(0.45, 0.3, 0.32, 1)

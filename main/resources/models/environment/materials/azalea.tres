@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://main/game/shaders/foliage_card.gdshader" id="1_sh"]
+[ext_resource type="Texture2D" path="res://main/resources/models/environment/textures/azalea_card.png" id="2_tex"]
+
+[resource]
+resource_name = "Azalea"
+render_priority = 0
+shader = ExtResource("1_sh")
+shader_parameter/albedo_texture = ExtResource("2_tex")
+shader_parameter/wind_strength = 0.02
+shader_parameter/flutter = 0.01
+shader_parameter/sway_height = 1.0
+shader_parameter/backlight = Color(0.2, 0.25, 0.1, 1)

@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://main/game/shaders/foliage_card.gdshader" id="1_sh"]
+
+[resource]
+resource_name = "BambooStalk"
+render_priority = 0
+shader = ExtResource("1_sh")
+shader_parameter/use_texture = false
+shader_parameter/wind_strength = 0.3
+shader_parameter/flutter = 0.0
+shader_parameter/sway_height = 8.5
+shader_parameter/roughness = 0.45
+shader_parameter/backlight = Color(0, 0, 0, 1)

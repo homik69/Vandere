@@ -24,10 +24,10 @@ func _on_impact(node: Node):
 		return
 
 	if node.has_method("take_damage"):
-		node.take_damage(damage)
+		node.take_damage(damage, shooter)
 		spawn_impact_visual(global_transform.origin, global_transform.basis.z)
 	elif node.get_parent() and node.get_parent().has_method("take_damage"):
-		node.get_parent().take_damage(damage)
+		node.get_parent().take_damage(damage, shooter)
 		spawn_impact_visual(global_transform.origin, global_transform.basis.z)
 
 	queue_free()

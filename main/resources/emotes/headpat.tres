@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EmoteDefinition" format=3]
+
+[ext_resource type="Script" path="res://main/game/scripts/components/emote/emote_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"headpat"
+display_name = "Head pat"
+animation = &"Emotes/headpat"
+full_body = true
+duration = 2.4
+smile = true
+partner_emote = &"headpat_receive"
+partner_distance = 0.36

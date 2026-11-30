@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://cvsn1kh7pc8sg"]
 
 [ext_resource type="Script" uid="uid://cjdnfg1vt778d" path="res://main/game/scripts/test/test.gd" id="1_161i3"]
-[ext_resource type="Terrain3DAssets" uid="uid://dal3jhw6241qg" path="res://demo/data/assets.tres" id="1_ls0vm"]
+[ext_resource type="Terrain3DAssets" uid="uid://du014xxhwx1dx" path="res://main/resources/world/terrain_assets.tres" id="1_ls0vm"]
 [ext_resource type="PackedScene" uid="uid://bqfxjmu3xxq7l" path="res://main/game/scenes/test/gman.tscn" id="2_161i3"]
 [ext_resource type="PackedScene" uid="uid://d3sr0a7dxfkr8" path="res://addons/terrain_3d/extras/particle_example/Terrain3DParticles.tscn" id="3_161i3"]
 [ext_resource type="Shader" uid="uid://l4u0lavawxtk" path="res://main/game/scenes/test/skai.gdshader" id="3_e0e6r"]
+[ext_resource type="PackedScene" path="res://main/game/scenes/world/buildings/house.tscn" id="bld_house"]
+[ext_resource type="PackedScene" path="res://main/game/scenes/world/buildings/school.tscn" id="bld_school"]
+[ext_resource type="PackedScene" path="res://main/game/scenes/world/buildings/shrine.tscn" id="bld_shrine"]
+[ext_resource type="Script" uid="uid://lef1od0eidx3" path="res://main/game/scripts/components/world/instance_collision_rule.gd" id="icr_script"]
+[ext_resource type="Script" uid="uid://yjsm7ueeyuvl" path="res://main/game/scripts/components/world/terrain_instance_collision.gd" id="tic_script"]
 
 [sub_resource type="Gradient" id="Gradient_f3qlw"]
 offsets = PackedFloat32Array(0.2, 1)
@@ -29,14 +34,18 @@ seamless = true
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_e0e6r"]
 _shader_parameters = {
+&"auto_base_texture": 2,
+&"auto_height_reduction": 0.05,
+&"auto_overlay_texture": 1,
+&"auto_slope": 1.6,
 &"bias_distance": null,
-&"blend_sharpness": null,
+&"blend_sharpness": 0.75,
 &"depth_blur": null,
-&"enable_macro_variation": null,
+&"enable_macro_variation": true,
 &"enable_projection": null,
 &"flat_terrain_normals": null,
-&"macro_variation1": null,
-&"macro_variation2": null,
+&"macro_variation1": Color(0.94, 1, 0.88, 1),
+&"macro_variation2": Color(1, 0.96, 0.9, 1),
 &"macro_variation_slope": null,
 &"mipmap_bias": null,
 &"noise1_angle": null,
@@ -46,11 +55,83 @@ _shader_parameters = {
 &"noise_texture": SubResource("NoiseTexture2D_161i3"),
 &"projection_threshold": null
 }
+auto_shader = true
 
 [sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_161i3"]
 shape = 0
 section_length = 0.18
 section_segments = 1
+
+[sub_resource type="Resource" id="Rule_sakura"]
+script = ExtResource("icr_script")
+mode = 1
+trunk_height = 1.8
+
+[sub_resource type="Resource" id="Rule_sakura_b"]
+script = ExtResource("icr_script")
+mesh_id = 1
+mode = 1
+trunk_height = 1.8
+
+[sub_resource type="Resource" id="Rule_momiji"]
+script = ExtResource("icr_script")
+mesh_id = 2
+mode = 1
+trunk_height = 1.6
+
+[sub_resource type="Resource" id="Rule_pine"]
+script = ExtResource("icr_script")
+mesh_id = 3
+mode = 1
+trunk_height = 3.0
+
+[sub_resource type="Resource" id="Rule_bamboo"]
+script = ExtResource("icr_script")
+mesh_id = 4
+mode = 1
+trunk_height = 4.0
+trunk_radius_scale = 0.7
+
+[sub_resource type="Resource" id="Rule_rock"]
+script = ExtResource("icr_script")
+mesh_id = 6
+
+[sub_resource type="Resource" id="Rule_stump"]
+script = ExtResource("icr_script")
+mesh_id = 8
+
+[sub_resource type="Resource" id="Rule_log"]
+script = ExtResource("icr_script")
+mesh_id = 9
+
+[sub_resource type="Resource" id="Rule_lantern"]
+script = ExtResource("icr_script")
+mesh_id = 11
+
+[sub_resource type="Resource" id="Rule_torii"]
+script = ExtResource("icr_script")
+mesh_id = 12
+mode = 3
+
+[sub_resource type="Resource" id="Rule_jizo"]
+script = ExtResource("icr_script")
+mesh_id = 13
+
+[sub_resource type="Resource" id="Rule_pagoda"]
+script = ExtResource("icr_script")
+mesh_id = 14
+
+[sub_resource type="Resource" id="Rule_tsukubai"]
+script = ExtResource("icr_script")
+mesh_id = 15
+
+[sub_resource type="Resource" id="Rule_bench"]
+script = ExtResource("icr_script")
+mesh_id = 16
+
+[sub_resource type="Resource" id="Rule_stele"]
+script = ExtResource("icr_script")
+mesh_id = 17
 
 [sub_resource type="ArrayOccluder3D" id="ArrayOccluder3D_161i3"]
 vertices = PackedVector3Array(-80, -6.51456e-05, -80, -40, 4.4662857, -40, -80, 0.1772619, -40, -40, 0.5454128, -80, 0, 2.099486, -40, 0, 1.9445666, -80, -40, 4.536805, 0, -80, 1.3394145, 0, 0, 1.7989562, 0, -80, 0, -160, -40, 0, -120, -80, -8.9708145e-08, -120, -40, 0, -160, 0, 0.66881907, -120, 0, 0, -160, -80, 0, -240, -40, 0, -200, -80, 0, -200, -40, 0, -240, 0, 0, -200, 0, 0, -240, -80, 0, -280, -40, 0, -280, 0, 0, -280, -40, 6.3936987, 40, -80, 5.7926154, 40, 0, 5.883893, 40, -40, 6.8020797, 80, -80, 0.8490224, 80, 0, 5.4496965, 80, -40, 3.3884196, 120, -80, 0.23357539, 120, 0, 1.076603, 120, -40, 8.575738e-13, 160, -80, -0.00096194365, 160, 0, 4.48249e-13, 160, -40, 0, 200, -80, -2.2014057e-27, 200, 0, 0, 200, -40, 0, 240, -80, 0, 240, 0, 0, 240, -40, 0, 280, -80, 0, 280, 0, 0, 280, -40, 0, 320, -80, 0, 320, 0, 0, 320, -160, -8.039867e-14, -80, -120, 2.1329971e-10, -40, -160, 0, -40, -120, -0.00017439995, -80, -120, 0.000794512, 0, -160, 0, 0, -160, 0, -160, -120, -1.7507847e-07, -120, -160, 0, -120, -120, 0, -160, -160, 0, -240, -120, 0, -200, -160, 0, -200, -120, 0, -240, -160, 0, -280, -120, 0, -280, -120, 0.19806916, 40, -160, 0, 40, -120, 0.026023168, 80, -160, 0, 80, -120, -0.0010738993, 120, -160, 0, 120, -120, -0.0011789564, 160, -160, 0, 160, -120, 0, 200, -160, 0, 200, -120, 0, 240, -160, 0, 240, -120, 0, 280, -160, 0, 280, -120, 0, 320, -160, 0, 320, -240, 0, -80, -200, 0, -40, -240, 0, -40, -200, 0, -80, -200, 0, 0, -240, 0, 0, -240, 0, -160, -200, 0, -120, -240, 0, -120, -200, 0, -160, -240, 0, -240, -200, 0, -200, -240, 0, -200, -200, 0, -240, -240, 0, -280, -200, 0, -280, -200, 0, 40, -240, 0, 40, -200, 0, 80, -240, 0, 80, -200, 0, 120, -240, 0, 120, -200, 0, 160, -240, 0, 160, -200, 0, 200, -240, 0, 200, -200, 0, 240, -240, 0, 240, -200, 0, 280, -240, 0, 280, -200, 0, 320, -240, 0, 320, -280, 0, -80, -280, 0, -40, -280, 0, 0, -280, 0, -160, -280, 0, -120, -280, 0, -240, -280, 0, -200, -280, 0, -280, -280, 0, 40, -280, 0, 80, -280, 0, 120, -280, 0, 160, -280, 0, 200, -280, 0, 240, -280, 0, 280, -280, 0, 320, -400, 0, 360, -360, 0, 400, -400, 0, 400, -360, 0, 360, -320, 0, 400, -320, 0, 360, -360, 0, 440, -400, 0, 440, -320, 0, 440, -360, 0, 480, -400, 0, 480, -320, 0, 480, -360, 0, 520, -400, 0, 520, -320, 0, 520, -360, 0, 560, -400, 0, 560, -320, 0, 560, -480, 0, 360, -440, 0, 400, -480, 0, 400, -440, 0, 360, -440, 0, 440, -480, 0, 440, -440, 0, 480, -480, 0, 480, -440, 0, 520, -480, 0, 520, -440, 0, 560, -480, 0, 560, -560, 0, 360, -520, 0, 400, -560, 0, 400, -520, 0, 360, -520, 0, 440, -560, 0, 440, -520, 0, 480, -560, 0, 480, -520, 0, 520, -560, 0, 520, -520, 0, 560, -560, 0, 560, -600, 0, 360, -600, 0, 400, -600, 0, 440, -600, 0, 480, -600, 0, 520, -600, 0, 560, 40, 2.3813434, -40, 40, 0.56869125, -80, 80, 5.169158, -40, 80, 0.52112126, -80, 40, 2.068527, 0, 80, 3.9753006, 0, 40, 0.17098808, -120, 40, 0, -160, 80, 0, -120, 80, 0, -160, 40, 0, -200, 40, 0, -240, 80, 0, -200, 80, 0, -240, 40, 0, -320, 80, 0, -280, 40, 0, -280, 80, 0, -320, 40, 0, -400, 80, 0, -360, 40, 0, -360, 80, 0, -400, 40, 0, -480, 80, 0, -440, 40, 0, -440, 80, 0, -480, 40, 0, -560, 80, 0, -520, 40, 0, -520, 80, 0, -560, 40, 0, -600, 80, 0, -600, 40, 5.8267813, 40, 80, 3.24651, 40, 40, 5.578871, 80, 80, 1.7997775, 80, 40, 0.9391102, 120, 80, 0.6728018, 120, 40, 3.053643e-13, 160, 80, 3.6248794e-06, 160, 40, 0, 200, 80, 0, 200, 40, 0, 240, 80, 0, 240, 40, 0, 280, 80, 0, 280, 40, 0, 320, 80, 0, 320, 120, 1.0293684, -40, 120, 0.06418213, -80, 160, 0, -40, 160, 0, -80, 120, 4.805379e-11, 0, 160, 0, 0, 120, 0, -120, 120, 0, -160, 160, 0, -120, 160, 0, -160, 120, 0, -200, 120, 0, -240, 160, 0, -200, 160, 0, -240, 120, 0, -280, 120, 0, -320, 160, 0, -280, 160, 0, -320, 120, 0, -360, 120, 0, -400, 160, 0, -360, 160, 0, -400, 120, 0, -440, 120, 0, -480, 160, 0, -440, 160, 0, -480, 120, 0, -520, 120, 0, -560, 160, 0, -520, 160, 0, -560, 120, 0, -600, 160, 0, -600, 120, 1.0168418e-10, 40, 160, 0, 40, 120, 5.3142124e-24, 80, 160, 0, 80, 120, 1.278029e-27, 120, 160, 0, 120, 120, 0, 160, 160, 0, 160, 120, 0, 200, 160, 0, 200, 120, 0, 240, 160, 0, 240, 120, 0, 280, 160, 0, 280, 120, 0, 320, 160, 0, 320, 200, 0, -40, 200, 0, -80, 240, 0, -40, 240, 0, -80, 200, 0, 0, 240, 0, 0, 200, 0, -120, 200, 0, -160, 240, 0, -120, 240, 0, -160, 200, 0, -200, 200, 0, -240, 240, 0, -200, 240, 0, -240, 200, 0, -280, 200, 0, -320, 240, 0, -280, 240, 0, -320, 200, 0, -360, 200, 0, -400, 240, 0, -360, 240, 0, -400, 200, 0, -440, 200, 0, -480, 240, 0, -440, 240, 0, -480, 200, 0, -520, 200, 0, -560, 240, 0, -520, 240, 0, -560, 200, 0, -600, 240, 0, -600, 200, 0, 40, 240, 0, 40, 200, 0, 80, 240, 0, 80, 200, 0, 120, 240, 0, 120, 200, 0, 160, 240, 0, 160, 200, 0, 200, 240, 0, 200, 200, 0, 240, 240, 0, 240, 200, 0, 280, 240, 0, 280, 200, 0, 320, 240, 0, 320, 280, 0, -40, 280, 0, -80, 320, 0, -40, 320, 0, -80, 280, 0, 0, 320, 0, 0, 280, 0, -120, 280, 0, -160, 320, 0, -120, 320, 0, -160, 280, 0, -200, 280, 0, -240, 320, 0, -200, 320, 0, -240, 280, 0, -280, 280, 0, -320, 320, 0, -280, 320, 0, -320, 280, 0, -360, 280, 0, -400, 320, 0, -360, 320, 0, -400, 280, 0, -440, 280, 0, -480, 320, 0, -440, 320, 0, -480, 280, 0, -520, 280, 0, -560, 320, 0, -520, 320, 0, -560, 280, 0, -600, 320, 0, -600, 280, 0, 40, 320, 0, 40, 280, 0, 80, 320, 0, 80, 280, 0, 120, 320, 0, 120, 280, 0, 160, 320, 0, 160, 280, 0, 200, 320, 0, 200, 280, 0, 240, 320, 0, 240, 280, 0, 280, 320, 0, 280, 280, 0, 320, 320, 0, 320)
@@ -122,6 +203,11 @@ metadata/_edit_lock_ = true
 terrain = NodePath("..")
 mesh = SubResource("RibbonTrailMesh_161i3")
 
+[node name="InstanceCollision" type="Node" parent="Terrain3D" unique_id=427677809 node_paths=PackedStringArray("terrain")]
+script = ExtResource("tic_script")
+terrain = NodePath("..")
+rules = Array[ExtResource("icr_script")]([SubResource("Rule_sakura"), SubResource("Rule_sakura_b"), SubResource("Rule_momiji"), SubResource("Rule_pine"), SubResource("Rule_bamboo"), SubResource("Rule_rock"), SubResource("Rule_stump"), SubResource("Rule_log"), SubResource("Rule_lantern"), SubResource("Rule_torii"), SubResource("Rule_jizo"), SubResource("Rule_pagoda"), SubResource("Rule_tsukubai"), SubResource("Rule_bench"), SubResource("Rule_stele")])
+
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="Terrain3D" unique_id=244651113]
 occluder = SubResource("ArrayOccluder3D_161i3")
 
@@ -139,3 +225,23 @@ environment = SubResource("Environment_1celu")
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1770303627]
 _spawnable_scenes = PackedStringArray("uid://d0ckyfipotjxy")
 spawn_path = NodePath("..")
+
+[node name="Buildings" type="Node3D" parent="." unique_id=1104532270]
+
+[node name="School" parent="Buildings" unique_id=29892393 instance=ExtResource("bld_school")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2.9, -32)
+
+[node name="Shrine" parent="Buildings" unique_id=539717150 instance=ExtResource("bld_shrine")]
+transform = Transform3D(-1, 0, -1.22465e-16, 0, 1, 0, 1.22465e-16, 0, -1, -41, 6.8, 27)
+
+[node name="HouseA" parent="Buildings" unique_id=1703592664 instance=ExtResource("bld_house")]
+transform = Transform3D(-0.658786, 0, -0.752331, 0, 1, 0, 0.752331, 0, -0.658786, -30, 6.55, -20)
+
+[node name="HouseB" parent="Buildings" unique_id=652756046 instance=ExtResource("bld_house")]
+transform = Transform3D(0.751806, 0, 0.659385, 0, 1, 0, -0.659385, 0, 0.751806, -25, 6.4, -44)
+
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=2074876777]
+
+[node name="OutsideSchoolGate" type="Marker3D" parent="SpawnPoints" unique_id=425965472 groups=["spawn_points"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2.9, -3)
+metadata/spread = 2.5

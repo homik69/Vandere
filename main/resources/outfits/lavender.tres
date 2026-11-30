@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UniformPalette" format=3]
+
+[ext_resource type="Script" path="res://main/game/scripts/components/outfit/uniform_palette.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "Lavender"
+blazer = Color(0.56, 0.47, 0.72, 1)
+accent = Color(0.38, 0.22, 0.6, 1)
+skirt = Color(0.86, 0.83, 0.92, 1)
+ribbon = Color(0.45, 0.25, 0.7, 1)
+shirt = Color(1, 1, 1, 1)
+weight = 0.8

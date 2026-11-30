@@ -1,110 +1,219 @@
 extends Node
 class_name EmoteManager
+## Plays emotes through the player's AnimationTree.
+##
+## Node layout in the tree (see player.tscn):
+##   UpperEmote (Transition) -> UpperBodyLayer (Blend2, filtered to arms/chest/head)
+##   FullEmote  (Transition) -> FullBodyLayer  (Blend2, whole skeleton, on top)
+## Each EmoteDefinition gets an input named after its id on one of the two
+## transition nodes, so emotes cross-fade into each other inside the tree and this
+## script only picks the input and fades the layer weights.
+##
+## Only the owner decides what plays; the choice reaches other peers through the
+## player's synced `emote_index` / `emote_play_id`, and every peer fades the
+## layers itself.
 
-@export var expression_blend_speed := 10.0
+@export var emotes: Array[EmoteDefinition] = []
+@export var animation_tree: AnimationTree
+## Head look-at is turned down while emoting so it doesn't fight the animation.
+@export var look_at: LookAtModifier3D
+@export var fade_speed := 7.0
+@export_range(0.0, 1.0) var look_at_suppression := 0.85
+## Cross-fade between two emotes on the same layer.
+@export var xfade_time := 0.25
+
+const UPPER_TRANSITION := &"UpperEmote"
+const FULL_TRANSITION := &"FullEmote"
+const UPPER_LAYER := &"parameters/UpperBodyLayer/blend_amount"
+const FULL_LAYER := &"parameters/FullBodyLayer/blend_amount"
 
 var player: PlayerController
-var current_emote := "none"
 
-var target_layer_weight := 0.0
-var current_layer_weight := 0.0
-
-var is_switching := false
-var next_blend_value := 0.0
-
-var emote_registry := {
-	"none": 0.0,
-	"blush": 1.0,
-	"wave": 2.0,
-	"jaja": 3.0,
-	"murzyd": 4.0
-}
+var _upper_weight := 0.0
+var _full_weight := 0.0
+var _applied_play_id := -1
+var _elapsed := 0.0
 
 
-func _init(player_ref: Node):
-	player = player_ref as PlayerController
+func _ready():
+	player = get_parent() as PlayerController
+	_wire_tree()
 
+
+## Adds a transition input + animation node for every emote that doesn't have one
+## yet, so new emotes only need an EmoteDefinition and an animation.
+func _wire_tree():
+	var root := animation_tree.tree_root as AnimationNodeBlendTree if animation_tree else null
+	if not root:
+		push_warning("EmoteManager: AnimationTree needs a BlendTree root.")
+		return
+	for transition_name in [UPPER_TRANSITION, FULL_TRANSITION]:
+		var transition := root.get_node(transition_name) as AnimationNodeTransition
+		if transition:
+			transition.xfade_time = xfade_time
+			# Without this, asking for the emote that played last (e.g. bowing twice)
+			# is ignored and the finished animation just stays on its last frame.
+			transition.allow_transition_to_self = true
+
+	for def in emotes:
+		var transition_name := FULL_TRANSITION if def.full_body else UPPER_TRANSITION
+		var transition := root.get_node(transition_name) as AnimationNodeTransition
+		if not transition:
+			continue
+		if _find_input(transition, def.id) != -1:
+			continue
+		var anim_node_name := StringName("Emote_" + def.id)
+		if not root.has_node(anim_node_name):
+			var anim_node := AnimationNodeAnimation.new()
+			anim_node.animation = def.animation
+			root.add_node(anim_node_name, anim_node)
+		transition.add_input(def.id)
+		var idx := transition.get_input_count() - 1
+		transition.set_input_reset(idx, true)
+		root.connect_node(transition_name, idx, anim_node_name)
+
+
+func _find_input(transition: AnimationNodeTransition, input_name: StringName) -> int:
+	for i in transition.get_input_count():
+		if transition.get_input_name(i) == input_name:
+			return i
+	return -1
+
+
+# --- Queries ---------------------------------------------------------------------
+
+## Emotes for the menu (hidden ones - seat poses, the partner's side of paired
+## emotes - are left out).
+func get_emote_names() -> Array[StringName]:
+	var names: Array[StringName] = []
+	for def in emotes:
+		if not def.hidden:
+			names.append(def.id)
+	return names
+
+
+func get_definition(id: StringName) -> EmoteDefinition:
+	for def in emotes:
+		if def.id == id:
+			return def
+	return null
+
+
+func current_definition() -> EmoteDefinition:
+	var idx := player.emote_index if player else -1
+	return emotes[idx] if idx >= 0 and idx < emotes.size() else null
+
+
+func is_playing() -> bool:
+	return current_definition() != null
+
+
+# --- Control (owner only) ------------------------------------------------------------
 
 func _unhandled_input(event):
 	if not player or not player.is_multiplayer_authority():
 		return
-
 	if event is InputEventKey and event.pressed and not event.is_echo():
-		if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-			return
-
-		var custom_keybinds = {
-			KEY_1: "blush",
-			KEY_2: "wave",
-			KEY_3: "jaja",
-			KEY_4: "murzyd"
-		}
-
-		if custom_keybinds.has(event.keycode):
-			trigger_emote(custom_keybinds[event.keycode])
+		for def in emotes:
+			if def.key != KEY_NONE and event.keycode == def.key:
+				trigger_emote(def.id)
+				get_viewport().set_input_as_handled()
+				return
 
 
-func trigger_emote(emote_name: String):
-	if not player or not player.is_multiplayer_authority():
+## Starts an emote, or stops it if it's already playing. Paired emotes ask the
+## player in front of you first (see PlayerController.request_pair).
+func trigger_emote(id: StringName):
+	if not player.is_multiplayer_authority() or Input.is_action_pressed("aim"):
 		return
-
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+	var def := get_definition(id)
+	if not def or def.hidden:
 		return
-
-	if not emote_registry.has(emote_name):
+	if not def.partner_emote.is_empty():
+		player.request_pair(def)
 		return
-
-	var requested_value = emote_registry[emote_name]
-
-	if emote_name == "none" or current_emote == emote_name:
-		current_emote = "none"
-		target_layer_weight = 0.0
-		is_switching = false
+	var idx := emotes.find(def)
+	if idx == player.emote_index:
+		force_reset_smooth()
 		return
-
-	current_emote = emote_name
-
-	if current_layer_weight > 0.05:
-		is_switching = true
-		next_blend_value = requested_value
-		target_layer_weight = 0.0
-	else:
-		if player:
-			player.emote_blend_position = requested_value
-
-		target_layer_weight = 1.0
-		is_switching = false
+	play(id)
 
 
-func select_from_radial_menu(emote_name: String):
-	trigger_emote(emote_name)
+## Plays an emote (restarting it if it's already on), without the toggle or the
+## pairing step. Used by seats and paired emotes.
+func play(id: StringName):
+	if not _drives():
+		return
+	var idx := emotes.find(get_definition(id))
+	if idx == -1:
+		return
+	player.emote_index = idx
+	player.emote_play_id += 1
+	_elapsed = 0.0
+
+
+## Fades the current emote out.
+func force_reset_smooth():
+	player.emote_index = -1
+
+
+## Drops the current emote instantly (e.g. when aiming).
+func force_reset():
+	force_reset_smooth()
+	_upper_weight = 0.0
+	_full_weight = 0.0
 
 
 func _physics_process(delta: float):
-	if not player or not player.is_multiplayer_authority():
+	if not player or not _drives():
 		return
-
-	current_layer_weight = move_toward(current_layer_weight, target_layer_weight, expression_blend_speed * delta)
-	player.emote_layer_weight = current_layer_weight
-
-	if is_switching:
-		if current_layer_weight <= 0.01:
-			if player:
-				player.emote_blend_position = next_blend_value
-
-			is_switching = false
-
-			if current_emote != "none":
-				target_layer_weight = 1.0
-			else:
-				target_layer_weight = 0.0
+	var def := current_definition()
+	if not def:
+		return
+	_elapsed += delta
+	if def.duration > 0.0 and _elapsed >= def.duration:
+		force_reset_smooth()
+	elif def.full_body and _wants_to_move():
+		force_reset_smooth()
 
 
-func force_reset():
-	current_emote = "none"
-	target_layer_weight = 0.0
-	current_layer_weight = 0.0
-	is_switching = false
+## True on the computer that decides this character's emotes (its owner, or any
+## computer for an NPC).
+func _drives() -> bool:
+	return player.is_multiplayer_authority() or player.is_npc
 
-	if player:
-		player.emote_layer_weight = 0.0
+
+func _wants_to_move() -> bool:
+	if player.is_npc:
+		return false
+	return Input.get_vector("move_left", "move_right", "move_forward", "move_back") != Vector2.ZERO \
+		or Input.is_action_just_pressed("jump") or (not player.is_on_floor() and not player.is_seated())
+
+
+# --- Apply (every peer) ----------------------------------------------------------------
+
+func _process(delta: float):
+	if not player or not animation_tree:
+		return
+	var def := current_definition()
+
+	if def and player.emote_play_id != _applied_play_id:
+		_applied_play_id = player.emote_play_id
+		var transition := FULL_TRANSITION if def.full_body else UPPER_TRANSITION
+		animation_tree.set("parameters/%s/transition_request" % transition, String(def.id))
+
+	var step := fade_speed * delta
+	_upper_weight = move_toward(_upper_weight, 1.0 if def and not def.full_body else 0.0, step)
+	_full_weight = move_toward(_full_weight, 1.0 if def and def.full_body else 0.0, step)
+	animation_tree.set(UPPER_LAYER, _ease(_upper_weight))
+	animation_tree.set(FULL_LAYER, _ease(_full_weight))
+
+	if look_at:
+		# The head only follows the camera while aiming (the aim blend fades it in
+		# and out, and is synced to every peer).
+		var aim := clampf(animation_tree.get("parameters/AimFilter/blend_amount"), 0.0, 1.0)
+		look_at.influence = aim * (1.0 - maxf(_upper_weight, _full_weight) * look_at_suppression)
+
+
+func _ease(t: float) -> float:
+	return t * t * (3.0 - 2.0 * t)

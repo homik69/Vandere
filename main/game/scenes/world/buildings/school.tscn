@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://main/game/scripts/components/world/building.gd" id="1_bld"]
+[ext_resource type="PackedScene" path="res://main/resources/models/buildings/school.glb" id="2_glb"]
+[ext_resource type="Script" path="res://main/game/scripts/components/world/safe_zone.gd" id="safe_zone"]
+
+[node name="School" type="Node3D"]
+script = ExtResource("1_bld")
+flat_size = Vector2(47, 36)
+flat_offset = Vector2(0, 8.25)
+light_energy = 1.4
+light_range = 9.0
+flat_margin = 7.0
+
+[node name="Model" parent="." instance=ExtResource("2_glb")]
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Stele" type="Marker3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1.0, 0, -0, 0, 1, -7.5, 0, 22.8)
+metadata/mesh = "stone_stele"
+
+[node name="SakuraGateW" type="Marker3D" parent="Decor"]
+transform = Transform3D(0.92106, 0, 0.38942, 0, 1.0, 0, -0.38942, 0, 0.92106, -16.5, 0, 22.3)
+metadata/mesh = "sakura_tree"
+
+[node name="SakuraGateE" type="Marker3D" parent="Decor"]
+transform = Transform3D(0.2675, 0, 0.96356, 0, 1.0, 0, -0.96356, 0, 0.2675, 16.0, 0, 22.3)
+metadata/mesh = "sakura_tree"
+
+[node name="SakuraYardW" type="Marker3D" parent="Decor"]
+transform = Transform3D(-0.41615, 0, 0.9093, 0, 1.0, 0, -0.9093, 0, -0.41615, -17.5, 0, 13.0)
+metadata/mesh = "sakura_tree_b"
+
+[node name="SakuraYardE" type="Marker3D" parent="Decor"]
+transform = Transform3D(0.82534, 0, -0.56464, 0, 1.0, 0, 0.56464, 0, 0.82534, 12.0, 0, 21.0)
+metadata/mesh = "sakura_tree_b"
+
+[node name="SakuraBackW" type="Marker3D" parent="Decor"]
+transform = Transform3D(0.76484, 0, 0.64422, 0, 1.0, 0, -0.64422, 0, 0.76484, -12, 0, -11.5)
+metadata/mesh = "sakura_tree"
+
+[node name="SakuraBackE" type="Marker3D" parent="Decor"]
+transform = Transform3D(-0.5885, 0, 0.8085, 0, 1.0, 0, -0.8085, 0, -0.5885, 10, 0, -11.5)
+metadata/mesh = "momiji_tree"
+
+[node name="Azalea1" type="Marker3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1.0, 0, -0, 0, 1, -15, 0, 8.4)
+metadata/mesh = "azalea_bush"
+
+[node name="Azalea2" type="Marker3D" parent="Decor"]
+transform = Transform3D(0.5403, 0, 0.84147, 0, 1.0, 0, -0.84147, 0, 0.5403, -9, 0, 8.4)
+metadata/mesh = "azalea_bush"
+
+[node name="Azalea3" type="Marker3D" parent="Decor"]
+transform = Transform3D(-0.41615, 0, 0.9093, 0, 1.0, 0, -0.9093, 0, -0.41615, 8, 0, 8.4)
+metadata/mesh = "azalea_bush"
+
+[node name="Azalea4" type="Marker3D" parent="Decor"]
+transform = Transform3D(-0.98999, 0, 0.14112, 0, 1.0, 0, -0.14112, 0, -0.98999, 13.5, 0, 8.4)
+metadata/mesh = "azalea_bush"
+
+[node name="LanternGateW" type="Marker3D" parent="Decor"]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, -0, 0, 0.8, -5.2, 0, 23.5)
+metadata/mesh = "stone_lantern"
+
+[node name="SafeZone" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+script = ExtResource("safe_zone")
+size = Vector3(42.6, 10, 15.6)
+display_name = "School (safe zone)"

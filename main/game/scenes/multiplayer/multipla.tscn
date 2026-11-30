@@ -1,33 +1,165 @@
 [gd_scene format=3 uid="uid://dwqhtco82emlv"]
 
-[ext_resource type="Script" uid="uid://bv8xteq4awcr6" path="res://main/game/scripts/multiplayer/multipla.gd" id="1_u0jui"]
+[ext_resource type="Script" uid="uid://bv8xteq4awcr6" path="res://main/game/scripts/multiplayer/multipla.gd" id="1_menu"]
 
-[node name="Node2D" type="Node2D" unique_id=1099031532]
-script = ExtResource("1_u0jui")
+[sub_resource type="StyleBoxFlat" id="StyleBox_btn_disabled"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0.02)
 
-[node name="Panel" type="Panel" parent="." unique_id=708232654]
-offset_left = 437.0
-offset_top = 142.0
-offset_right = 687.0
-offset_bottom = 442.0
+[sub_resource type="StyleBoxEmpty" id="StyleBox_empty"]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1190809831]
+[sub_resource type="StyleBoxFlat" id="StyleBox_btn_hover"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.86, 0.36, 0.6, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_btn_pressed"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.7, 0.26, 0.48, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_btn_normal"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0.04)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_line"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0.07)
+
+[sub_resource type="Theme" id="Theme_menu"]
+default_font_size = 20
+Button/colors/font_color = Color(0.88, 0.86, 0.9, 1)
+Button/colors/font_disabled_color = Color(0.45, 0.43, 0.47, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/styles/disabled = SubResource("StyleBox_btn_disabled")
+Button/styles/focus = SubResource("StyleBox_empty")
+Button/styles/hover = SubResource("StyleBox_btn_hover")
+Button/styles/hover_pressed = SubResource("StyleBox_btn_pressed")
+Button/styles/normal = SubResource("StyleBox_btn_normal")
+Button/styles/pressed = SubResource("StyleBox_btn_pressed")
+Label/colors/font_color = Color(0.88, 0.86, 0.9, 1)
+LineEdit/colors/caret_color = Color(0.86, 0.36, 0.6, 1)
+LineEdit/colors/font_color = Color(1, 1, 1, 1)
+LineEdit/colors/font_placeholder_color = Color(0.5, 0.48, 0.53, 1)
+LineEdit/styles/focus = SubResource("StyleBox_empty")
+LineEdit/styles/normal = SubResource("StyleBox_line")
+LineEdit/styles/read_only = SubResource("StyleBox_line")
+
+[node name="MainMenu" type="Control" unique_id=376226286]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_menu")
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2041684258]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+color = Color(0.075, 0.07, 0.085, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1328901166]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 96
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 96
+theme_override_constants/margin_bottom = 64
+
+[node name="Column" type="VBoxContainer" parent="Margin" unique_id=2057866014]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 8
 alignment = 1
 
-[node name="IPLine" type="LineEdit" parent="Panel/VBoxContainer" unique_id=233270716]
+[node name="Title" type="Label" parent="Margin/Column" unique_id=1975088448]
 layout_mode = 2
-placeholder_text = "ip address"
+theme_override_colors/font_color = Color(0.92, 0.45, 0.68, 1)
+theme_override_font_sizes/font_size = 72
+text = "Vandere"
 
-[node name="CreateB" type="Button" parent="Panel/VBoxContainer" unique_id=1550248516]
+[node name="Subtitle" type="Label" parent="Margin/Column" unique_id=420179831]
 layout_mode = 2
-text = "Create new"
+theme_override_colors/font_color = Color(0.55, 0.53, 0.58, 1)
+theme_override_font_sizes/font_size = 18
+text = "senpai is mine."
 
-[node name="ConnectB" type="Button" parent="Panel/VBoxContainer" unique_id=1379818071]
+[node name="Spacer" type="Control" parent="Margin/Column" unique_id=2063487644]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-text = "Connect to existing"
+
+[node name="MainButtons" type="VBoxContainer" parent="Margin/Column" unique_id=873005524]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="OfflineB" type="Button" parent="Margin/Column/MainButtons" unique_id=22343353]
+layout_mode = 2
+text = "Play offline"
+alignment = 0
+
+[node name="HostB" type="Button" parent="Margin/Column/MainButtons" unique_id=310519539]
+layout_mode = 2
+text = "Host match"
+alignment = 0
+
+[node name="JoinB" type="Button" parent="Margin/Column/MainButtons" unique_id=1635885724]
+layout_mode = 2
+text = "Join match"
+alignment = 0
+
+[node name="QuitB" type="Button" parent="Margin/Column/MainButtons" unique_id=1081020203]
+layout_mode = 2
+text = "Quit"
+alignment = 0
+
+[node name="JoinPanel" type="VBoxContainer" parent="Margin/Column" unique_id=269878638]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CodeLine" type="LineEdit" parent="Margin/Column/JoinPanel" unique_id=1241291493]
+layout_mode = 2
+placeholder_text = "Room code"
+
+[node name="ConnectB" type="Button" parent="Margin/Column/JoinPanel" unique_id=994915107]
+layout_mode = 2
+text = "Join"
+alignment = 0
+
+[node name="BackB" type="Button" parent="Margin/Column/JoinPanel" unique_id=542480069]
+layout_mode = 2
+text = "Back"
+alignment = 0
+
+[node name="Status" type="Label" parent="Margin/Column" unique_id=545617922]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.45, 0.68, 1)
+theme_override_font_sizes/font_size = 16
